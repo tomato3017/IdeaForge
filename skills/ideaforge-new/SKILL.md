@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # IdeaForge New
 
-Run only on explicit `/ideaforge-new` invocation, including an authorized capture program's invocation. Capture creates ideas; enrichment, splitting, and topic creation require their own commands.
+Capture creates ideas; enrichment, splitting, and topic creation require their own commands.
 
 ## 1. Identify the capture
 

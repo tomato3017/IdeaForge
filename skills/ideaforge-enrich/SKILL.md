@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # IdeaForge Enrich
 
-Run only on explicit `/ideaforge-enrich` invocation. Invocation starts exploration, not a write. An idea is a living thought; a topic is a living synthesis. Neither needs to become a plan or reach a conclusion.
+Invocation starts exploration, not a write. An idea is a living thought; a topic is a living synthesis. Neither needs to become a plan or reach a conclusion.
 
 ## 1. Establish the target
 

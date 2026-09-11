@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # IdeaForge Setup
 
-Run only on explicit `/ideaforge-setup` invocation or when resuming an explicitly invoked `/ideaforge-new` that needs setup. Configure storage; this operation does not capture or enrich ideas.
+Configure storage; this operation does not capture or enrich ideas.
 
 ## 1. Establish scope and discovery
 
@@ -60,7 +60,7 @@ configuration only when no project configuration exists.
 
 Prefer storing the resolved absolute path. Create only parent directories needed for the configuration or discovery instructions; leave storage-directory creation to the first authorized save.
 
-Add or update a concise pointer in the established persistent discovery target, preserving unrelated instructions. The pointer must tell future IdeaForge invocations where to read the configuration and state project-over-user precedence. Use an absolute path or an explicitly anchored project-relative path, not an unanchored session-relative path. For a user-scope pointer, direct the agent to check the established project's `docs/agents/ideaforge-config.md` first and use the user file only when it is absent.
+Add or update a concise pointer in the established persistent discovery target, preserving unrelated instructions. The pointer must tell future IdeaForge invocations where to read the configuration and state project-over-user precedence. For project scope, use a path relative to the persistent discovery file when the configuration is inside the same project, and state that anchor explicitly—for example, `docs/agents/ideaforge-config.md`, relative to this `CLAUDE.md`. Use an absolute path only when the configuration is outside the project. For user scope, use a path anchored to the harness's established user directory or an absolute path. A user-scope pointer must direct the agent to check the established project's `docs/agents/ideaforge-config.md` first and use the user file only when it is absent.
 
 If either write fails, report which parts succeeded and what remains incomplete. Do not claim persistent discovery is configured until both the configuration and its supported discovery mechanism are in place.
 

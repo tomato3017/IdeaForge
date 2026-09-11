@@ -1,0 +1,13 @@
+{
+  "name": "ideaforge",
+  "owner": {
+    "name": "Anthony Kirksey"
+  },
+  "plugins": [
+    {
+      "name": "ideaforge",
+      "source": "./",
+      "description": "IdeaForge skills: capture thoughts, enrich ideas and topics, set up Markdown storage."
+    }
+  ]
+}

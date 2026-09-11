@@ -53,7 +53,7 @@ tags: []
 
 Use the actual current creation time, with timezone, for both timestamps; the example date is a placeholder. For imported captures this is adoption time, not the source file's timestamp or an inferred original capture time. Quote and escape generated YAML strings correctly. Add no IDs, lifecycle statuses, suggested tags, analysis, or topic assignments.
 
-After the frontmatter, include the synthesis attribution only for that branch, then `## Original capture` followed by a blank line and the exact payload. Keep the payload as the final portion of the file so its original whitespace and final-newline state can be preserved. Do not wrap it in a code fence, indent it, or append developed content. A direct capture and an adopted file use the same structure.
+After the frontmatter, include the synthesis attribution only for that branch, then `## Original capture` followed by a blank line and the exact payload. Keep the payload as the final portion of the file so its original whitespace and final-newline state can be preserved. Do not wrap it in a code fence, indent it, append developed content, or create an empty `## Developed understanding` section; the first approved enrichment creates that section. A direct capture and an adopted file use the same structure.
 
 ## 4. Save without overwriting
 

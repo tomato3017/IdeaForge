@@ -1,73 +1,78 @@
 ---
 name: ideaforge-setup
-description: Configure IdeaForge Markdown storage and persistent configuration discovery.
+description: Configure an IdeaForge store at user or project scope.
 disable-model-invocation: true
 ---
 
 # IdeaForge Setup
 
-Configure storage; this operation does not capture or enrich ideas.
+Configure one Store. For store layout and config precedence, load the `ideaforge-storage` skill.
 
-## 1. Establish scope and discovery
+## 1. Scope
 
-Ask for **project** or **user** scope unless the invocation specifies it. The current working directory does not authorize project scope.
+Use the scope given in the invocation; otherwise ask: **project** or **user**. The working directory never decides it.
 
-- **Project:** establish the project root, then use `docs/agents/ideaforge-config.md` under it. Follow the host's existing persistent project-instruction convention. For the `CLAUDE.md` / `AGENTS.md` pattern, use `CLAUDE.md` if present, otherwise `AGENTS.md`; if neither exists, ask which to create.
-- **User:** consult the current harness's documentation for its user directory and supported persistent user-instruction or discovery mechanism. Store `ideaforge-config.md` in that directory. Ask when either location or mechanism cannot be established; never guess.
+- **Project:** config at `<project root>/docs/agents/ideaforge-config.md`. Pointer file: the project's `CLAUDE.md` if present, otherwise `AGENTS.md`; if neither exists, ask which to create.
+- **User:** config `ideaforge-config.md` in this harness's user directory (`~/.claude/` for Claude Code). Pointer file: this harness's user-level instructions (`~/.claude/CLAUDE.md` for Claude Code). For another harness, take both from its documentation, and ask if they can't be established. Configure only the harness you are running in.
 
-Read any existing configuration and relevant persistent instructions before proposing changes. Configuration-repair workflows are outside this skill: report a broken or ambiguous configuration and ask how to proceed instead of silently replacing it.
+Done when the config path and pointer file are known.
 
-Project configuration replaces user configuration entirely; use user configuration only when no project configuration exists. If configuring user scope while a project configuration exists, explain that the project configuration will still take precedence here.
+## 2. Store path
 
-Continue when the scope, configuration path, and supported discovery target are known.
+Use the path given in the invocation; otherwise ask for the store root. Show it resolved to an absolute path.
 
-## 2. Choose and inspect storage
+- **User:** save the absolute path.
+- **Project:** keep a relative path relative, resolved from the config file's directory, so the store travels with the repo.
 
-Ask for one Markdown storage root unless supplied. Storage may be outside the project regardless of configuration scope.
+## 3. Inspect
 
-Resolve a relative path from the directory containing `ideaforge-config.md`, **not** the session's working directory. Show the resolved absolute destination to avoid ambiguity.
+Read any existing config and the pointer file. Report:
 
-The layout is:
+- existing values this will replace;
+- a non-folder in the way of the store root, `inbox/`, `topics/` or `archive/`;
+- for user scope inside a project that has a project config: that the project config still wins in that project.
 
-```text
-<storage-root>/
-  inbox/    # Completed raw captures awaiting adoption
-  ideas/    # Idea Markdown files
-  topics/   # Topic Markdown files
-```
+A broken or ambiguous existing config: report it and ask how to proceed.
 
-Perform read-only checks: inspect existing directories and their accessibility, and identify missing directories or paths occupied by non-directories. For a missing root, inspect the nearest existing ancestor. Report blockers before proceeding. Do not create probe files, directories, or records to test access. Write access remains unverified until a real save succeeds.
+## 4. Confirm
 
-Continue when the destination is unambiguous and the read-only findings have been reported.
+Show the scope, config path, absolute store root and pointer file, and get one confirmation.
 
-## 3. Confirm and persist
+## 5. Write
 
-Summarize the selected scope, configuration path, resolved storage root, discovery target, and any existing setup values being replaced. Obtain confirmation of scope and destination before writing. An explicit confirmation already supplied for these exact choices suffices; no second exact-text preview is required.
-
-Write `ideaforge-config.md` using this structure, substituting the selected path:
+Write the config:
 
 ```markdown
 # IdeaForge configuration
 
-Storage root: `/absolute/path/to/storage`
+Store root: `<path>`
 
-Use `inbox/` for completed raw captures, `ideas/` for idea Markdown files,
-and `topics/` for topic Markdown files beneath this root.
-Relative storage paths resolve from this configuration file's directory.
-Project configuration replaces user configuration entirely; use user
-configuration only when no project configuration exists.
+`inbox/` holds Jots, `topics/` holds Topics, `archive/` holds absorbed Jots.
+Relative paths resolve from this file's directory.
+A project configuration replaces the user configuration entirely.
 ```
 
-Prefer storing the resolved absolute path. Create only parent directories needed for the configuration or discovery instructions; leave storage-directory creation to the first authorized save.
+Create the store root with `inbox/`, `topics/` and `archive/`.
 
-Add or update a concise pointer in the established persistent discovery target, preserving unrelated instructions. The pointer must tell future IdeaForge invocations where to read the configuration and state project-over-user precedence. For project scope, use a path relative to the persistent discovery file when the configuration is inside the same project, and state that anchor explicitly—for example, `docs/agents/ideaforge-config.md`, relative to this `CLAUDE.md`. Use an absolute path only when the configuration is outside the project. For user scope, use a path anchored to the harness's established user directory or an absolute path. A user-scope pointer must direct the agent to check the established project's `docs/agents/ideaforge-config.md` first and use the user file only when it is absent.
+Add or update an `## IdeaForge` section in the pointer file, leaving the rest of the file as it was:
 
-If either write fails, report which parts succeeded and what remains incomplete. Do not claim persistent discovery is configured until both the configuration and its supported discovery mechanism are in place.
+- **Project:**
+  ```markdown
+  ## IdeaForge
 
-## 4. Verify and hand back
+  IdeaForge config: `docs/agents/ideaforge-config.md` (relative to this file). It replaces any user-level IdeaForge config.
+  ```
+- **User:**
+  ```markdown
+  ## IdeaForge
 
-Read back the configuration and discovery instructions. Verify that the pointer resolves to the intended file and that its storage root resolves to the confirmed destination.
+  IdeaForge config: `<absolute config path>`. If the current project has `docs/agents/ideaforge-config.md`, use that instead; it replaces this config entirely.
+  ```
 
-Report the scope, configuration path, storage root, and discovery location. State that storage checks were read-only and storage write access is unverified; writing configuration is not a storage-save test.
+If a write fails, report which parts succeeded and which did not.
 
-If setup interrupted `/ideaforge-new`, resume it with the supplied thought preserved in the conversation. Setup alone has not durably captured that thought: claim capture only after its idea write succeeds.
+## 6. Verify and report
+
+Read the pointer back, and check that it leads to the config and that the config's store root leads to the three folders. Report the scope, config path, store root and pointer file.
+
+If another IdeaForge skill sent you here because no config existed, return to it now.

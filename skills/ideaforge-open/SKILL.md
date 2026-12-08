@@ -31,4 +31,4 @@ Read the Jots in `inbox/` and offer those related to this Topic, each as its fil
 
 ## 4. Hand over
 
-Ask where the user wants to start, then follow their lead: talking, grilling, brainstorming, any skill they invoke. Keep the Session on this one Topic. When they are done, they run `/ideaforge-wrap-up`; nothing is saved before then.
+Ask where the user wants to start, then follow their lead: talking, grilling, brainstorming, any skill they invoke. Design talk is not an exemption from research: before recommending tools, mods, versions, or platforms, look them up and cite what you checked, loading any matching domain skill. If an answer rests on training data alone, say so up front rather than after being asked. Keep the Session on this one Topic. When they are done, they run `/ideaforge-wrap-up`; nothing is saved before then.

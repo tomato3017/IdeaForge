@@ -68,7 +68,7 @@ You get one short summary of new decisions, open threads, changed sections, tags
 
 ## Topic files
 
-Every topic has a fixed frame you can always scan, and a freeform body shaped to its subject:
+Every topic starts with a short summary of what it’s about and where it stands. Below that are decisions, open threads, a freeform body, and the session log. Wrap-up keeps the summary current and adds one to older topics the next time it saves them.
 
 ```markdown
 ---
@@ -78,6 +78,9 @@ created: 2026-12-08
 updated: 2026-12-19
 tags: [diy, woodworking]
 ---
+
+## Summary
+A six-foot garage workbench on a budget, with a 2x4 frame and a doubled plywood top stiff enough for a vise.
 
 ## Decisions
 - 2026-12-19: Doubled 3/4" plywood top, for vise rigidity.

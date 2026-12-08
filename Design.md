@@ -85,6 +85,9 @@ updated: 2026-12-19
 tags: [diy, woodworking, garage]
 ---
 
+## Summary
+A six-foot garage workbench on a budget, with a 2x4 frame and a doubled plywood top stiff enough for a vise.
+
 ## Decisions
 - 2026-12-19: Doubled 3/4" plywood top, for vise rigidity.
 - 2026-12-08: 2x4 frame, not steel legs (cheaper, easier to modify).
@@ -108,13 +111,14 @@ Absorbed jots: [bench-vise-height](../archive/2026-12-15-bench-vise-height.md)
 Chose wood over steel.
 ```
 
-**Frame**, always present and always in this order:
+**Frame**, always in this order:
 
+- `## Summary`: 1–3 sentences on what the Topic is about and where it stands now, immediately after frontmatter.
 - `## Decisions`: dated, newest first.
 - `## Open threads`: unresolved questions. An answered thread becomes a Decision and leaves this list.
 - `## Session log`: always last, newest entry first. Each entry briefly says what the Session explored and links any absorbed Jots.
 
-Omit an empty Decisions or Open threads section.
+Omit an empty Decisions or Open threads section. Older Topics without a Summary can still be opened; wrap-up adds one when it next saves them.
 
 **Body:** freeform sections between Open threads and Session log, shaped to the subject (spec, materials, scope, algorithm notes, and so on). Wrap-up updates sections in place and adds new ones when a Session produces something that needs them.
 
@@ -203,7 +207,7 @@ The pointer tells future sessions where the config is and that the project confi
 
 1. **No argument:** list recent Topics by `updated` and ask which to open, or offer to create one.
 2. **Argument:** fuzzy-match Topic titles and filenames. If several match, ask which. If none match, offer to create a new Topic with that name. A new Topic is written only at wrap-up.
-3. **Load** the Topic and summarize where you left off: the latest Session log entry, recent Decisions, and Open threads. For a Subtopic, also say what it is part of and list the parent's Decisions relevant to it (one level up only). Details are read only when the conversation reaches them.
+3. **Load** the Topic and lead with its Summary (or a brief description if it has none). Then recap where you left off: the latest Session log entry, recent Decisions, and Open threads. For a Subtopic, also say what it is part of and list the parent's Decisions relevant to it (one level up only). Details are read only when the conversation reaches them.
 4. **Suggest Jots.** Scan the Inbox for Jots that look related and offer them. Pulled-in Jots become part of the Session; they are archived at wrap-up.
 5. **Hand over.** IdeaForge has no modes. You talk, or invoke any skill (grilling, brainstorming), and everything in the conversation is available to wrap-up.
 
@@ -211,19 +215,22 @@ The pointer tells future sessions where the config is and that the project confi
 
 `/ideaforge-wrap-up` reads the whole Session, including what happened inside other skills, and shows one summary:
 
+> **Topic summary**: the proposed text, if new or revised
 > **Decisions**: new dated decisions
 > **Open threads**: opened and closed
 > **Body**: sections changed or added, and Details changed
 > **Details**: long reference sections offered as new Details
-> **Spin-offs**: parts with their own open questions offered as Subtopics
-> **Parent**: for a Subtopic, an updated Parts line and project-wide Decisions to file in the parent
+> **Spin-offs**: parts with their own open questions offered as Subtopics, with their Summaries
+> **Parent**: for a Subtopic, an updated Parts line, project-wide Decisions to file in the parent, and any new or revised parent Summary
 > **Tags**: proposed additions
 > **Jots absorbed**: will move to the archive
 > **Tangents**: smaller subjects unrelated to this Topic, offered as new Jots
 >
 > Save?
 
-The user can amend the summary ("drop the second decision") before saying yes. On yes, wrap-up:
+Wrap-up drafts a Summary for each new Topic or Topic being saved without one, and revises an existing Summary only when the proposed changes make it out of date. A Topic Summary describes the whole Topic, not just what happened in the Session.
+
+The user can amend the proposal ("drop the second decision") before saying yes. On yes, wrap-up:
 
 - writes the Topic: updates the Frame and Body, appends a Session log entry, and refreshes `updated`;
 - writes accepted Details and Spin-offs, and any accepted changes to the parent;

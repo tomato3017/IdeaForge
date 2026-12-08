@@ -19,7 +19,7 @@ A new Topic exists only in this Session until `/ideaforge-wrap-up` writes it.
 
 ## 2. Load and recap
 
-Read the whole Topic file. Recap where the user left off in a few lines: the latest Session log entry, the last few Decisions, and every Open thread. For a new Topic, say it is new.
+Read the whole Topic file. Lead with its Summary, or briefly describe the Topic from the file if it has no Summary yet. Then recap where the user left off: the latest Session log entry, the last few Decisions, and every Open thread. For a new Topic, say it is new.
 
 For a Subtopic, also read its parent: say what it is part of, and list the parent's Decisions relevant to this Subtopic. Go up one level only.
 

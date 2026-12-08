@@ -21,8 +21,11 @@ Reference material that belongs to one Topic and lives in its own file, with no 
 _Avoid_: Appendix, attachment, sub-note
 
 **Frame**:
-The parts of every Topic that are always present and always in the same place: Decisions, Open threads and the Session log.
+The fixed sections of a Topic: Summary first, then Decisions and Open threads when present, and the Session log last.
 _Avoid_: Template, header
+
+**Summary**:
+A short overview at the top of a Topic that says what it's about and where it stands, distinct from the recap of a single Session.
 
 **Body**:
 The freeform part of a Topic, shaped to its subject (for example a spec, a materials list or scope notes).

@@ -65,6 +65,9 @@ updated: 2026-12-19
 tags: [diy, woodworking]
 ---
 
+## Summary
+A six-foot garage workbench on a budget, with a 2x4 frame and a doubled plywood top stiff enough for a vise.
+
 ## Decisions
 - 2026-12-19: Doubled 3/4" plywood top, for vise rigidity.
 - 2026-12-08: 2x4 frame, not steel legs (cheaper, easier to modify).
@@ -88,11 +91,12 @@ Chose wood over steel.
 
 **Frame**, always in this order:
 
-- `## Decisions` comes first: one dated line per Decision, newest first, with a short reason when one was given.
-- `## Open threads` comes second: questions the user left unresolved.
+- `## Summary` comes first, immediately after frontmatter: 1–3 sentences on what the Topic is about and where it stands now, not a recap of the latest Session.
+- `## Decisions`: one dated line per Decision, newest first, with a short reason when one was given.
+- `## Open threads`: questions the user left unresolved.
 - `## Session log` is always last: newest entry first, one `### YYYY-MM-DD` heading per Session, then 1–3 lines on what the Session explored. When Jots were absorbed, add an `Absorbed jots:` line linking each one in its archive location.
 
-Omit Decisions or Open threads while empty.
+Omit Decisions or Open threads while empty. Older Topics may lack a Summary; read them as-is and add it the next time wrap-up saves them.
 
 **Body:** freeform `##` sections between Open threads and Session log, named for the subject (Spec, Materials, Scope for v1, Algorithm notes, …).
 

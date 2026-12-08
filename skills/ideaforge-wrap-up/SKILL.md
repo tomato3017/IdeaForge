@@ -36,18 +36,21 @@ Done when every answer the user gave is either a Decision or deliberately droppe
 
 The user may have asked for a Detail or Spin-off during the Session; include those too. Also propose a few tags, reusing those other Topics already use.
 
-## 3. Summary
+For every Topic this wrap-up would write (including new Subtopics and any updated parent), draft a Summary if missing. Revise an existing Summary only if it no longer reflects the proposed saved state. Base it on what the user decided or endorsed, not on the Session chronology or unaccepted suggestions.
 
-Show one short summary, omitting empty lines:
+## 3. Confirm changes
+
+Show one short preview of the changes, omitting unchanged items:
 
 ```markdown
 **Saving to <Topic title>:**
+- **Topic summary:** <new or revised text>
 - **Decisions:** …
 - **Open threads:** new …; closed …
 - **Body:** <section or Detail>: what changes
 - **Details:** move <section> to <file>?
-- **Spin-offs:** <part> as a Subtopic?
-- **Parent:** Parts line: …; file in parent: <decision>
+- **Spin-offs:** <part> as a Subtopic? Summary: …
+- **Parent:** Parts line: …; file in parent: <decision>; Summary: <new or revised text>
 - **Tags:** + …
 - **Jots absorbed:** <filenames>
 - **Tangents to jot:** …
@@ -55,14 +58,14 @@ Show one short summary, omitting empty lines:
 Save?
 ```
 
-If the user amends it, revise and ask again. On yes, save. On no, write nothing. If nothing changed, say so and stop without writing.
+If the user amends it, revise the proposal and any affected Topic Summaries, then ask again. On yes, save. On no, write nothing. If nothing changed, say so and stop without writing.
 
 ## 4. Save
 
-- **Topic:** write it from the version loaded at open, or create it with a slug filename for a new Topic. Apply the summary in Frame order: add Decisions at the top, update Open threads and the Body, add a Session log entry at the top of the log, set `updated` to today, and add the tags. Keep existing tags.
+- **Topic:** write it from the version loaded at open, or create it with a slug filename for a new Topic. Apply the approved changes in Frame order: put `## Summary` first after frontmatter, add new Decisions at the top of their section, update Open threads and the Body, add a Session log entry at the top of the log, set `updated` to today, and add the tags. Keep existing tags.
 - **Details:** write each accepted Detail to `topics/<topic-slug>/`, and leave a short summary plus link in its Body section. Update any existing Detail the Session changed.
-- **Spin-offs:** create the Subtopic with `parent:` set, move that part's Body section, Decisions and Open threads into it, give it a first Session log entry, and add its line to this Topic's `## Parts`. Project-wide Decisions stay here.
-- **Parent:** apply the accepted Parts line and Decisions to the parent, and set its `updated` to today.
+- **Spin-offs:** create the Subtopic with `parent:` set and its own Summary, move that part's Body section, Decisions and Open threads into it, give it a first Session log entry, and add its line to this Topic's `## Parts`. Project-wide Decisions stay here.
+- **Parent:** apply the accepted Parts line, Decisions and any Summary change to the parent, and set its `updated` to today.
 - **Absorbed Jots:** move each one to `archive/` under the same filename, adding `absorbed` (today) and `absorbed-into` (the relative link to the Topic).
 - **Tangents:** write each accepted tangent as a new Jot in `inbox/`.
 
